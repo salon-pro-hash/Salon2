@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owaisia Hair Saloon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--primary:#ff2d55;
+--bg:#ffffff;
+--text:#1a1a1a;
+--soft:#fff0f3;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;scroll-behavior:smooth}
+
+body{background:var(--bg);color:var(--text)}
+
+/* NAV */
+nav{
+position:fixed;top:0;width:100%;
+display:flex;justify-content:space-between;
+padding:14px 35px;
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(10px);
+border-bottom:1px solid #eee;
+z-index:1000;
+}
+
+.logo{
+font-family:'Playfair Display';
+color:var(--primary);
+font-size:22px;
+font-weight:700;
+}
+
+nav a{
+margin:0 10px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav a:hover{color:var(--primary)}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#fff;
+background:
+linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.8)),
+url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+
+.hero h1{
+font-size:58px;
+font-family:'Playfair Display';
+}
+
+.hero p{opacity:0.85;margin:15px 0}
+
+.btn{
+padding:12px 22px;
+border-radius:30px;
+border:none;
+cursor:pointer;
+font-weight:600;
+margin:5px;
+transition:0.3s;
+}
+
+.btn-primary{
+background:var(--primary);
+color:#fff;
+box-shadow:0 10px 25px rgba(255,45,85,0.4);
+}
+
+.btn-outline{
+border:2px solid #fff;
+background:transparent;
+color:#fff;
+}
+
+.btn:hover{transform:translateY(-3px)}
+
+/* SECTIONS */
+section{padding:80px 10%}
+
+h2{
+text-align:center;
+font-family:'Playfair Display';
+color:var(--primary);
+margin-bottom:40px;
+}
+
+/* CARDS */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+padding:25px;
+background:#fff;
+border-radius:15px;
+border:1px solid #eee;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:var(--primary);
+box-shadow:0 20px 40px rgba(255,45,85,0.2);
+}
+
+.card i{
+color:var(--primary);
+font-size:22px;
+margin-bottom:10px;
+}
+
+/* BOOKING */
+.booking{
+background:var(--soft);
+padding:40px;
+border-radius:20px;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:var(--primary);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid #eee;
+color:#777;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#fff;
+padding:30px;
+border-radius:15px;
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+display:none;
+z-index:2000;
+text-align:center;
+}
+
+.overlay{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+display:none;
+z-index:1999;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Owaisia Hair Saloon</div>
+<div>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#booking">Book</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div>
+<h1>Owaisia Hair Saloon</h1>
+<p>Professional Men's Grooming & Barber Services</p>
+
+<button class="btn btn-primary" onclick="document.getElementById('booking').scrollIntoView()">
+Book Appointment
+</button>
+
+<a href="tel:03033500064">
+<button class="btn btn-outline">Call Now</button>
+</a>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Our Services</h2>
+
+<div class="grid">
+<div class="card"><i class="fa fa-scissors"></i> Hair Cutting</div>
+<div class="card"><i class="fa fa-wand-magic-sparkles"></i> Hair Styling</div>
+<div class="card"><i class="fa fa-user"></i> Beard Grooming</div>
+<div class="card"><i class="fa fa-paintbrush"></i> Hair Coloring</div>
+<div class="card"><i class="fa fa-spa"></i> Facial</div>
+<div class="card"><i class="fa fa-leaf"></i> Hair Treatment</div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+<h2>Book Appointment</h2>
+
+<div class="booking">
+<input type="text" placeholder="Full Name">
+<input type="text" placeholder="Phone Number">
+
+<select>
+<option>Select Service</option>
+<option>Hair Cutting</option>
+<option>Hair Styling</option>
+<option>Beard Grooming</option>
+<option>Hair Coloring</option>
+<option>Facial</option>
+<option>Hair Treatment</option>
+</select>
+
+<textarea placeholder="Message"></textarea>
+
+<button class="btn btn-primary" style="width:100%;" onclick="showPopup()">
+Confirm Booking
+</button>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Location & Contact</h2>
+
+<p style="text-align:center;font-weight:600">
+📍 7R8C+3X9, Gujranwala Rd, Alipur Chatha
+</p>
+
+<p style="text-align:center;margin-top:10px">
+📞 0303 3500064
+</p>
+
+<p style="text-align:center;margin-top:10px">
+💬 WhatsApp: +92 303 3500064
+</p>
+</section>
+
+<footer>
+© 2026 Owaisia Hair Saloon | Men's Grooming Experts
+</footer>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+<h3>Booking Confirmed</h3>
+<p>We will contact you soon.</p>
+<button class="btn btn-primary" onclick="closePopup()">OK</button>
+</div>
+
+<script>
+function showPopup(){
+document.getElementById('popup').style.display='block';
+document.getElementById('overlay').style.display='block';
+}
+function closePopup(){
+document.getElementById('popup').style.display='none';
+document.getElementById('overlay').style.display='none';
+}
+</script>
+
+</body>
+</html>
